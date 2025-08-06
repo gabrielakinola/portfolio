@@ -60,7 +60,7 @@ export default function About() {
           >
             <p className="text-lg leading-relaxed">
               I'm a full-stack developer with a passion for creating exceptional
-              digital experiences. With over 5 years of experience, I specialize
+              digital experiences. With over 3 years of experience, I specialize
               in modern web technologies and have a strong background in both
               frontend and backend development.
             </p>
@@ -70,7 +70,6 @@ export default function About() {
               you can find me contributing to open-source projects or exploring
               new technologies.
             </p>
-
             <div className="space-y-4">
               <h3 className="text-xl font-semibold">Core Strengths</h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">

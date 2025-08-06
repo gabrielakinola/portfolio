@@ -93,7 +93,7 @@ export default function Skills() {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
             >
-              <Card className="group hover:shadow-lg transition-all duration-300">
+              <Card className="group hover:shadow-lg transition-all duration-300 h-full">
                 <CardHeader className="text-center">
                   <div className="mx-auto mb-4 p-3 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
                     {icons[category as keyof typeof icons]}
