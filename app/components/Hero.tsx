@@ -76,9 +76,15 @@ export default function Hero({ scrollToSection }: HeroProps) {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.8, delay: 1.0 }}
           >
-            <Button size="lg" className="group">
-              <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
-              Download Resume
+            <Button size="lg" className="group" asChild>
+              <a
+                href="/resume.pdf"
+                download="Gabriel-Akinola-Resume.pdf"
+                className="inline-flex items-center"
+              >
+                <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
+                Download Resume
+              </a>
             </Button>
             <Button
               variant="outline"

@@ -41,7 +41,7 @@ export default function About() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Passionate developer with 5+ years of experience building scalable
+            Passionate developer with 3+ years of experience building scalable
             web applications
           </motion.p>
         </motion.div>
