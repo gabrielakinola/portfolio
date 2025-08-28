@@ -13,6 +13,7 @@ export default function Skills() {
   const skills = {
     Frontend: [
       "React.js",
+      "React Native",
       "Next.js",
       "JavaScript (ES6+)",
       "Tailwind CSS",
@@ -40,6 +41,8 @@ export default function Skills() {
       "Git",
       "GitHub Actions",
       "AWS",
+      "Lambda",
+      "S3",
       "Postman",
       "Jira",
       "Trello",
