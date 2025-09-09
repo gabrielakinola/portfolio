@@ -84,7 +84,7 @@ export default function Projects() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            A selection of projects that showcase my skills and experience
+            A selection of projects showcasing my skills and experience
           </motion.p>
         </motion.div>
 

@@ -41,7 +41,7 @@ export default function About() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Passionate developer with 3+ years of experience building scalable
+            Passionate developer with 3+ years of experience, building scalable
             web applications
           </motion.p>
         </motion.div>
@@ -59,10 +59,10 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.8 }}
           >
             <p className="text-lg leading-relaxed">
-              I'm a full-stack developer with a passion for creating exceptional
-              digital experiences. With over 3 years of experience, I specialize
-              in modern web technologies and have a strong background in both
-              frontend and backend development.
+              I'm a full-stack developer who loves building things that actually
+              work. Over the past 3 years, I've been diving deep into modern web
+              technologies, working on both the frontend and backend sides of
+              applications.
             </p>
             <p className="text-lg leading-relaxed">
               I believe in writing clean, maintainable code and staying
