@@ -27,13 +27,11 @@ export default function Contact() {
         <div className="grid lg:grid-cols-2 gap-12">
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-semibold mb-4">
-                Let's work together
-              </h3>
+              <h3 className="text-2xl font-semibold mb-4">Let’s Collaborate</h3>
               <p className="text-muted-foreground mb-6">
-                I'm always interested in new opportunities and exciting
-                projects. Whether you have a question or just want to say hi,
-                I'll try my best to get back to you!
+                Open to new opportunities and impactful projects. For inquiries,
+                collaborations, or discussions, responses will be provided as
+                promptly as possible.
               </p>
             </div>
 
@@ -69,9 +67,9 @@ export default function Contact() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Send me a message</CardTitle>
+              <CardTitle>Send a message</CardTitle>
               <CardDescription>
-                Fill out the form below and I'll get back to you as soon as
+                Fill out the form below and a response will be sent as soon as
                 possible.
               </CardDescription>
             </CardHeader>

@@ -59,17 +59,19 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.8 }}
           >
             <p className="text-lg leading-relaxed">
-              I'm a full-stack developer who loves building things that actually
-              work. Over the past 3 years, I've been diving deep into modern web
-              technologies, working on both the frontend and backend sides of
-              applications.
+              Full-Stack Developer with 4+ years of experience delivering
+              scalable, secure, and user-focused applications. Skilled across
+              frontend and backend development, leveraging modern technologies
+              such as React,Redux, Next.js, Node.js, and NestJS to build
+              reliable products that solve real-world problems.
             </p>
             <p className="text-lg leading-relaxed">
-              I believe in writing clean, maintainable code and staying
-              up-to-date with the latest industry trends. When I'm not coding,
-              you can find me contributing to open-source projects or exploring
-              new technologies.
+              Committed to writing clean, maintainable code and applying best
+              practices to ensure performance and scalability. Continuously
+              exploring emerging technologies, from AI integrations to modern UI
+              frameworks, to stay ahead in a rapidly evolving industry.
             </p>
+
             <div className="space-y-4">
               <h3 className="text-xl font-semibold">Core Strengths</h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">

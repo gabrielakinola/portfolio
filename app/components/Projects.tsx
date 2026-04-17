@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -16,8 +16,12 @@ import { motion, useInView } from "framer-motion";
 
 export default function Projects() {
   const ref = useRef(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   const [currentProject, setCurrentProject] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
   const projects = [
     {
@@ -51,14 +55,61 @@ export default function Projects() {
 
   const nextProject = () => {
     setCurrentProject((prev) => (prev + 1) % projects.length);
+    setIsAutoPlaying(false); // Pause auto-play when manually navigating
   };
 
   const prevProject = () => {
     setCurrentProject((prev) => (prev - 1 + projects.length) % projects.length);
+    setIsAutoPlaying(false); // Pause auto-play when manually navigating
   };
 
   const goToProject = (index: number) => {
     setCurrentProject(index);
+    setIsAutoPlaying(false); // Pause auto-play when manually navigating
+  };
+
+  // Auto-slide functionality
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+
+    const interval = setInterval(() => {
+      setCurrentProject((prev) => (prev + 1) % projects.length);
+    }, 5000); // Change slide every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [isAutoPlaying, projects.length]);
+
+  // Touch handlers for mobile swipe
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe) {
+      nextProject();
+    } else if (isRightSwipe) {
+      prevProject();
+    }
+  };
+
+  // Pause auto-play on hover/focus
+  const handleMouseEnter = () => {
+    setIsAutoPlaying(false);
+  };
+
+  const handleMouseLeave = () => {
+    setIsAutoPlaying(true);
   };
 
   return (
@@ -84,7 +135,7 @@ export default function Projects() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            A selection of projects showcasing my skills and experience
+            A selection of projects showcasing skills and experience
           </motion.p>
         </motion.div>
 
@@ -95,8 +146,16 @@ export default function Projects() {
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           {/* Carousel Container */}
-          <div className="relative overflow-hidden rounded-lg">
+          <div
+            className="relative overflow-hidden rounded-lg"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
             <div
+              ref={carouselRef}
               className="flex transition-transform duration-500 ease-in-out"
               style={{ transform: `translateX(-${currentProject * 100}%)` }}
             >

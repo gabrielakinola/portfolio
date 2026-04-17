@@ -67,7 +67,7 @@ export default function Hero({ scrollToSection }: HeroProps) {
             transition={{ duration: 0.8, delay: 0.8 }}
           >
             Delivering scalable, high-performance web platforms across fintech,
-            health-tech, agri-tech, and edtech sectors. 3+ years of experience
+            health-tech, agri-tech, and edtech sectors. 4+ years of experience
             building real-time, user-centric solutions.
           </motion.p>
           <motion.div

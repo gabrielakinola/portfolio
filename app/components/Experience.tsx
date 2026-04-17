@@ -71,7 +71,7 @@ export default function Experience() {
             Work Experience
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            My professional journey and key accomplishments
+            Professional journey and key accomplishments
           </p>
         </div>
 
